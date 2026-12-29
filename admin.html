@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRIGO — Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Marcellus&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--acc:#a06f2a;--acc2:#17100a;--ink:#2c1c0e;--mut:#7d6c55;--line:#e4d7bd;--suave:#f2e8d5;--bg:#faf5ea}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Jost',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+header{background:linear-gradient(150deg,var(--acc),var(--acc2));color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:30}
+header .logo{font-family:'Italiana',serif;font-size:26px;letter-spacing:.3em;text-transform:uppercase}
+header small{display:block;letter-spacing:.22em;text-transform:uppercase;font-size:10px;opacity:.75;margin-top:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(150deg,var(--acc),var(--acc2));color:#fff;border:0;padding:12px 22px;border-radius:999px;letter-spacing:.06em;font-size:13.5px;font-family:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;border:1.5px solid var(--acc);color:var(--acc)}
+.btn.light{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.5);color:#fff}
+.btn.small{padding:8px 16px;font-size:13px}.btn.danger{background:#b3402e}
+.btn:active{transform:scale(.97)}
+nav.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 16px 4px;scrollbar-width:none;max-width:920px;margin:0 auto}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;border:1.5px solid var(--line);color:var(--ink);background:#fff;border-radius:999px;padding:9px 17px;font-family:inherit;font-weight:600;font-size:13.5px;cursor:pointer}
+nav.tabs button.on{background:var(--acc);color:#fff;border-color:transparent}
+main{max-width:920px;margin:0 auto;padding:14px 16px 120px}
+.panel{display:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 20px;box-shadow:0 10px 34px rgba(60,45,20,.06)}
+.panel.on{display:block;animation:up .35s ease}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.panel h2{font-family:'Marcellus',serif;font-size:27px;margin-bottom:5px;font-weight:600}
+.panel .sub{color:var(--mut);font-weight:300;margin-bottom:20px;line-height:1.5}
+.grid{display:grid;gap:15px}
+@media(min-width:700px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:1fr 1fr 1fr}}
+label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--mut);display:block;margin-bottom:6px}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font-family:inherit;font-size:15.5px;background:#fff;color:var(--ink)}
+textarea{resize:vertical;min-height:66px;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+.card{border:1.5px solid var(--line);border-radius:16px;padding:17px;margin-bottom:16px;background:var(--bg)}
+.card h3{font-size:16.5px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.imgfield{display:flex;gap:13px;align-items:center}
+.imgfield img,.imgfield video{width:92px;height:74px;object-fit:cover;border-radius:12px;background:var(--suave);flex:none}
+.imgfield .pick{flex:1;min-width:0}
+.imgfield input[type=file]{padding:9px;font-size:13px}
+.hint{font-size:12.5px;color:var(--mut);margin-top:5px;font-weight:300;line-height:1.45}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:9px 7px;border-bottom:2px solid var(--line)}
+td{padding:11px 7px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+td select{padding:7px;font-size:13.5px;width:auto;border-radius:9px}
+.pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:600;background:var(--suave);color:var(--acc)}
+.pill.pend{background:#fde8df;color:#b3402e}.pill.ok{background:#dff0e2;color:#1c6b3a}.pill.done{background:#e3e8f5;color:#33509e}
+.empty{color:var(--mut);font-weight:300;padding:24px 0;text-align:center;line-height:1.6}
+.chatbox{display:flex;flex-direction:column;gap:9px;max-height:420px;overflow-y:auto;padding:6px 2px;margin-bottom:14px}
+.msg{max-width:82%;padding:10px 14px;border-radius:16px;line-height:1.45;font-size:14.5px}
+.msg.visitor{background:var(--suave);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.admin{background:var(--acc);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.msg small{display:block;font-size:11px;opacity:.65;margin-top:4px}
+.chatrow{display:flex;gap:9px}.chatrow input{flex:1}
+.savebar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:13px 16px;display:flex;gap:10px;justify-content:center;z-index:30;flex-wrap:wrap}
+#login{position:fixed;inset:0;background:linear-gradient(160deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+#login .box{background:#fff;border-radius:22px;padding:34px 28px;width:min(380px,100%);text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.3)}
+#login h1{font-family:'Italiana',serif;font-size:38px;letter-spacing:.3em;text-transform:uppercase;font-weight:400;margin-bottom:4px}
+#login p{color:var(--mut);font-weight:300;margin-bottom:22px}
+#login input{text-align:center;margin-bottom:13px}
+#login .btn{width:100%}
+#loginErr{color:#b3402e;font-size:13.5px;min-height:20px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,20px);background:#1c1a17;color:#fff;padding:12px 22px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:60;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+@media(max-width:560px){.imgfield{flex-direction:column;align-items:stretch}.imgfield img,.imgfield video{width:100%;height:150px}td,th{padding:8px 4px;font-size:13px}}
+</style>
+<script>
+window.__A=window.__A||{};
+(function(){
+function fix(el){
+  ['src','poster','data-src'].forEach(function(at){
+    var v=el.getAttribute&&el.getAttribute(at);
+    if(v){var m=v.match(/__A(\d+)__/);if(m&&window.__A[m[1]]){el.setAttribute(at,window.__A[m[1]]);if(el.tagName==='VIDEO')el.load&&el.load();}}
+  });
+  var st=el.getAttribute&&el.getAttribute('style');
+  if(st&&st.indexOf('__A')>-1){var m2=st.match(/__A(\d+)__/);if(m2&&window.__A[m2[1]])el.setAttribute('style',st.split('__A'+m2[1]+'__').join(window.__A[m2[1]]));}
+}
+window.__fixA=function(){document.querySelectorAll('img,video,source,[style]').forEach(fix);};
+new MutationObserver(function(){window.__fixA();}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','poster','style']});
+document.addEventListener('DOMContentLoaded',window.__fixA);
+setInterval(window.__fixA,800);
+})();
+</script>
+<script src="a1.js" defer></script>
+<script src="a2.js" defer></script>
+<script src="a3.js" defer></script>
+<script src="a4.js" defer></script>
+<script src="a5.js" defer></script>
+<script src="a6.js" defer></script>
+<script src="a7.js" defer></script>
+<script src="a8.js" defer></script>
+<script src="a9.js" defer></script>
+<script src="a10.js" defer></script>
+<script src="a11.js" defer></script>
+<script src="a12.js" defer></script>
+<script src="a13.js" defer></script>
+<script src="a14.js" defer></script>
+</head>
+<body>
+<div id="login">
+  <div class="box">
+    <h1 id="loginName">TRIGO</h1>
+    <p>Painel de gestão da loja</p>
+    <input type="password" id="pass" placeholder="Senha do admin" autocomplete="current-password">
+    <button class="btn" id="loginBtn">Entrar</button>
+    <div id="loginErr"></div>
+  </div>
+</div>
+
+<div id="app" style="display:none">
+<header>
+  <div><div class="logo" id="headName">TRIGO</div><small>Admin · edita tudo</small></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="btn light small" href="index.html" target="_blank" rel="noopener">Ver o site</a>
+    <button class="btn light small" id="logoutBtn">Sair</button>
+  </div>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<main id="panels"></main>
+<div class="savebar">
+  <button class="btn" id="saveBtn">Guardar alterações</button>
+  <span class="hint" id="saveHint" style="align-self:center">As edições refletem-se logo no site.</span>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+var D = SITE_LOAD();
+var $ = function(s,el){ return (el||document).querySelector(s); };
+var $$ = function(s,el){ return Array.prototype.slice.call((el||document).querySelectorAll(s)); };
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function money(n){ return Number(n||0).toLocaleString('pt-MZ').replace(/,/g,'.') + ' MT'; }
+function toast(t){ var el=$('#toast'); el.textContent=t; el.classList.add('show'); setTimeout(function(){el.classList.remove('show');},2600); }
+function uid(p){ return p + Date.now().toString(36) + Math.floor(Math.random()*999); }
+
+/* ---------- login ---------- */
+function tryLogin(){
+  if($('#pass').value === D.adminPass){
+    sessionStorage.setItem('site_admin_ok','1');
+    $('#login').style.display='none'; $('#app').style.display='block'; render();
+  } else { $('#loginErr').textContent='Senha errada. Tente outra vez.'; }
+}
+$('#loginBtn').onclick = tryLogin;
+$('#pass').addEventListener('keydown',function(e){ if(e.key==='Enter') tryLogin(); });
+$('#logoutBtn').onclick = function(){ sessionStorage.removeItem('site_admin_ok'); location.reload(); };
+if(sessionStorage.getItem('site_admin_ok')==='1'){ $('#login').style.display='none'; $('#app').style.display='block'; }
+
+/* ---------- helpers de campos ---------- */
+function getPath(path){ return path.split('.').reduce(function(o,k){ return o==null?o:o[k]; }, D); }
+function setPath(path,val){ var ks=path.split('.'), o=D; for(var i=0;i<ks.length-1;i++) o=o[ks[i]]; o[ks[ks.length-1]]=val; }
+function field(label,path,type){
+  var v=getPath(path);
+  if(type==='area') return '<div><label>'+label+'</label><textarea data-path="'+path+'">'+esc(v)+'</textarea></div>';
+  return '<div><label>'+label+'</label><input data-path="'+path+'" type="'+(type||'text')+'" value="'+esc(v)+'"></div>';
+}
+function imgField(label,path,video){
+  var v=getPath(path)||'';
+  var media = video
+    ? '<video src="'+esc(v)+'" muted playsinline preload="metadata"></video>'
+    : '<img src="'+esc(v)+'" alt="">';
+  return '<div><label>'+label+'</label><div class="imgfield">'+media+
+    '<div class="pick"><input type="file" accept="'+(video?'video/*':'image/*')+'" data-file="'+path+'">'+
+    '<div class="hint">Escolha um ficheiro do telemóvel ou computador. '+(video?'Vídeo curto, na vertical.':'A imagem é reduzida automaticamente.')+'</div></div></div></div>';
+}
+function catOptions(sel){
+  return D.categories.map(function(c){ return '<option value="'+esc(c.id)+'"'+(c.id===sel?' selected':'')+'>'+esc(c.name)+'</option>'; }).join('');
+}
+function bindFields(root){
+  $$('[data-path]',root).forEach(function(inp){
+    inp.addEventListener('input',function(){
+      var v = inp.type==='number' ? Number(inp.value||0) : inp.value;
+      setPath(inp.dataset.path, v);
+    });
+  });
+  $$('[data-file]',root).forEach(function(inp){
+    inp.addEventListener('change',function(){
+      var f=inp.files[0]; if(!f) return;
+      var path=inp.dataset.file;
+      if(f.type.indexOf('video')===0){
+        if(f.size>6*1024*1024){ toast('Vídeo demasiado grande (máx. 6 MB).'); return; }
+        var r=new FileReader();
+        r.onload=function(){ setPath(path,r.result); toast('Vídeo carregado — guarde para aplicar.'); render(); };
+        r.readAsDataURL(f); return;
+      }
+      var img=new Image(), url=URL.createObjectURL(f);
+      img.onload=function(){
+        var max=1200, w=img.width, h=img.height;
+        if(w>max){ h=Math.round(h*max/w); w=max; }
+        var c=document.createElement('canvas'); c.width=w; c.height=h;
+        c.getContext('2d').drawImage(img,0,0,w,h);
+        setPath(path, c.toDataURL('image/jpeg',0.82));
+        URL.revokeObjectURL(url);
+        toast('Imagem carregada — guarde para aplicar.'); render();
+      };
+      img.src=url;
+    });
+  });
+}
+
+/* ---------- painéis ---------- */
+var TABS = [
+  ['marca','Marca'],['hero','Hero'],['seccoes','Secções'],['capsulas','Destaques'],
+  ['categorias','Categorias'],['produtos','Menu'],['galeria','Galeria'],
+  ['contactos','Contactos e botões'],['pedidos','Pedidos'],['clientes','Clientes'],
+  ['chat','Chat'],['definicoes','Definições']
+];
+var currentTab = 'marca';
+
+function panelMarca(){
+  return '<h2>Marca</h2><p class="sub">Nome, logo e a frase que define a loja.</p><div class="grid two">'+
+    field('Nome da marca','brand.name')+field('Texto do logo','brand.logoText')+
+    field('Frase da marca','brand.tagline')+field('Taxa de entrega (MT)','brand.taxa','number')+
+    '</div><div class="grid" style="margin-top:15px">'+imgField('Imagem do logo (opcional)','brand.logoImg')+'</div>'+
+    '<p class="hint" style="margin-top:12px">Sem imagem de logo, o site usa o texto do logo.</p>';
+}
+function panelHero(){
+  return '<h2>Hero</h2><p class="sub">O primeiro ecrã, inteiro no telemóvel. Pouco texto, imagem forte.</p><div class="grid">'+
+    imgField('Imagem principal (sem vídeo)','hero.img')+imgField('Vídeo do arco do forno','hero.video',true)+imgField('Capa do vídeo (foto Pinterest)','hero.poster')+
+    '</div><div class="grid two" style="margin-top:15px">'+
+    field('Título grande','hero.title')+field('Frase curta','hero.sub')+
+    field('Texto do botão','hero.cta')+field('Destino do botão (ex.: #menu)','hero.ctaLink')+
+    '</div>';
+}
+function panelSeccoes(){
+  return '<h2>Secções</h2><p class="sub">Todos os textos e imagens das secções da página.</p>'+
+  '<div class="card"><h3>Abertura</h3><div class="grid two">'+
+    field('Etiqueta pequena','intro.kicker')+field('Título','intro.title','area')+'</div>'+
+    '<div class="grid" style="margin-top:14px">'+field('Texto','intro.text','area')+
+    imgField('Imagem 1','intro.img')+imgField('Imagem 2','intro.img2')+'</div>'+
+    '<div class="grid two" style="margin-top:14px">'+field('Texto do botão','intro.cta')+field('Destino do botão','intro.ctaLink')+'</div></div>'+
+  '<div class="card"><h3>Títulos das listas</h3><div class="grid two">'+
+    field('Título — Destaques','sections.capsTitle')+field('Frase — Destaques','sections.capsSub')+
+    field('Título — Menu','sections.shopTitle')+field('Frase — Menu','sections.shopSub')+
+    field('Título — galeria','sections.galleryTitle')+field('Título — visita','sections.visitTitle')+
+    '</div><div class="grid" style="margin-top:14px">'+field('Texto da visita','sections.visitText','area')+'</div></div>'+
+  '<div class="card"><h3>História / ofício</h3><div class="grid two">'+
+    field('Título','sections.craftTitle')+field('Texto','sections.craftText','area')+'</div>'+
+    '<div class="grid" style="margin-top:14px">'+imgField('Imagem 1','sections.craftImg')+
+    imgField('Imagem 2','sections.craftImg2')+imgField('Vídeo','sections.craftVideo',true)+
+    imgField('Capa do vídeo','sections.craftPoster')+'</div></div>'+
+  '<div class="card"><h3>Rodapé</h3><div class="grid">'+field('Texto do rodapé','sections.footerText','area')+'</div></div>';
+}
+function panelCapsulas(){
+  var h='<h2>Destaques</h2><p class="sub">Os destaques grandes da página. Cada um aponta para uma categoria da loja.</p>';
+  D.capsulas.forEach(function(c,i){
+    h+='<div class="card"><h3>'+esc(c.name||'Sem nome')+'<button class="btn danger small" data-del-caps="'+i+'">Apagar</button></h3>'+
+      '<div class="grid two">'+
+      '<div><label>Nome</label><input data-caps="'+i+'" data-k="name" value="'+esc(c.name)+'"></div>'+
+      '<div><label>Etiqueta</label><input data-caps="'+i+'" data-k="sub" value="'+esc(c.sub)+'"></div>'+
+      '<div><label>Categoria ligada</label><select data-caps="'+i+'" data-k="cat">'+catOptions(c.cat)+'</select></div></div>'+
+      '<div class="grid" style="margin-top:14px"><div><label>Texto</label><textarea data-caps="'+i+'" data-k="text">'+esc(c.text)+'</textarea></div>'+
+      imgField('Imagem','capsulas.'+i+'.img')+'</div></div>';
+  });
+  h+='<button class="btn" id="addCaps">+ Adicionar destaque</button>';
+  return h;
+}
+function panelCategorias(){
+  var h='<h2>Categorias</h2><p class="sub">Adicione, renomeie ou apague. Ao apagar, os itens dessa categoria passam para a primeira da lista.</p>';
+  D.categories.forEach(function(c,i){
+    var n=D.products.filter(function(p){return p.cat===c.id;}).length;
+    h+='<div class="card"><h3>'+esc(c.name)+' <span class="pill">'+n+' itens</span>'+
+      '<button class="btn danger small" data-del-cat="'+i+'">Apagar</button></h3>'+
+      '<label>Nome da categoria</label><input data-cat="'+i+'" value="'+esc(c.name)+'"></div>';
+  });
+  h+='<div class="card"><h3>Nova categoria</h3><div class="chatrow"><input id="newCat" placeholder="Ex.: Edições especiais">'+
+     '<button class="btn" id="addCat">Adicionar</button></div></div>';
+  return h;
+}
+function panelProdutos(){
+  var h='<h2>Menu</h2><p class="sub">Preços em MT. Preço antigo a 0 esconde a promoção. Stock a 0 mostra “Esgotado”.</p>';
+  D.products.forEach(function(p,i){
+    h+='<div class="card"><h3>'+esc(p.name||'Sem nome')+'<button class="btn danger small" data-del-prod="'+i+'">Apagar</button></h3>'+
+      '<div class="grid two">'+
+      '<div><label>Nome</label><input data-prod="'+i+'" data-k="name" value="'+esc(p.name)+'"></div>'+
+      '<div><label>Categoria</label><select data-prod="'+i+'" data-k="cat">'+catOptions(p.cat)+'</select></div>'+
+      '<div><label>Preço (MT)</label><input type="number" data-prod="'+i+'" data-k="price" value="'+esc(p.price)+'"></div>'+
+      '<div><label>Preço antigo (MT)</label><input type="number" data-prod="'+i+'" data-k="oldPrice" value="'+esc(p.oldPrice||0)+'"></div>'+
+      '<div><label>Etiqueta (ex.: Novo)</label><input data-prod="'+i+'" data-k="badge" value="'+esc(p.badge||'')+'"></div>'+
+      '<div><label>Stock</label><input type="number" data-prod="'+i+'" data-k="stock" value="'+esc(p.stock==null?99:p.stock)+'"></div></div>'+
+      '<div class="grid" style="margin-top:14px"><div><label>Descrição</label><textarea data-prod="'+i+'" data-k="desc">'+esc(p.desc)+'</textarea></div>'+
+      imgField('Foto','products.'+i+'.img')+'</div></div>';
+  });
+  h+='<button class="btn" id="addProd">+ Adicionar item</button>';
+  return h;
+}
+function panelGaleria(){
+  var h='<h2>Galeria</h2><p class="sub">A faixa de imagens que desliza sozinha na página.</p>';
+  D.gallery.forEach(function(g,i){
+    h+='<div class="card"><h3>Foto '+(i+1)+'<button class="btn danger small" data-del-gal="'+i+'">Apagar</button></h3>'+
+      '<div class="grid"><div><label>Legenda</label><input data-gal="'+i+'" value="'+esc(g.legenda||'')+'"></div>'+
+      imgField('Imagem','gallery.'+i+'.img')+'</div></div>';
+  });
+  h+='<button class="btn" id="addGal">+ Adicionar foto</button>';
+  return h;
+}
+function panelContactos(){
+  return '<h2>Contactos e botões</h2><p class="sub">Morada, WhatsApp, horários e os destinos dos botões.</p><div class="grid two">'+
+    field('WhatsApp (ex.: 84 000 0000)','brand.whatsapp')+field('Email','brand.email')+
+    field('Morada','brand.address')+field('Zona / cidade','brand.city')+
+    field('Horários','brand.hours')+field('Link do Instagram','brand.instagram')+
+    field('Botão do hero — texto','hero.cta')+field('Botão do hero — destino','hero.ctaLink')+
+    field('Botão da abertura — texto','intro.cta')+field('Botão da abertura — destino','intro.ctaLink')+
+    '</div><p class="hint" style="margin-top:12px">O WhatsApp recebe as encomendas e abre a partir do botão de conversa do site.</p>';
+}
+function statusPill(s){
+  if(s==='confirmado') return '<span class="pill ok">Confirmado</span>';
+  if(s==='entregue') return '<span class="pill done">Entregue</span>';
+  if(s==='cancelado') return '<span class="pill pend">Cancelado</span>';
+  return '<span class="pill pend">Pendente</span>';
+}
+function panelPedidos(){
+  var orders=SITE_ORDERS();
+  var h='<h2>Pedidos</h2><p class="sub">Encomendas feitas no site. Mude o estado à medida que trata de cada uma.</p>';
+  if(!orders.length) return h+'<div class="empty">Ainda não há pedidos.<br>Quando um cliente encomendar no site, aparece aqui.</div>';
+  h+='<div style="overflow-x:auto"><table><tr><th>Pedido</th><th>Cliente</th><th>Itens</th><th>Total</th><th>Estado</th></tr>';
+  orders.slice().reverse().forEach(function(o){
+    var idx=orders.indexOf(o);
+    var items=o.items.map(function(it){return esc(it.name)+' ×'+it.qty;}).join('<br>');
+    h+='<tr><td><strong>'+esc(o.code)+'</strong><br><span class="hint">'+esc(o.date)+'</span>'+
+      (o.note?'<br><span class="hint">Nota: '+esc(o.note)+'</span>':'')+'</td>'+
+      '<td>'+esc(o.name)+'<br><span class="hint">'+esc(o.phone)+'</span><br><span class="hint">'+esc(o.address||'Levanta na loja')+'</span></td>'+
+      '<td>'+items+'</td><td><strong>'+money(o.total)+'</strong><br><span class="hint">entrega '+money(o.taxa||0)+'</span></td>'+
+      '<td>'+statusPill(o.status)+'<br><select data-order-status="'+idx+'" style="margin-top:7px">'+
+      ['pendente','confirmado','entregue','cancelado'].map(function(s){return '<option value="'+s+'"'+(o.status===s?' selected':'')+'>'+s+'</option>';}).join('')+
+      '</select></td></tr>';
+  });
+  return h+'</table></div>';
+}
+function panelClientes(){
+  var orders=SITE_ORDERS(), map={};
+  orders.forEach(function(o){
+    var k=o.phone||o.name;
+    if(!map[k]) map[k]={name:o.name,phone:o.phone,n:0,total:0,last:o.date};
+    map[k].n++; map[k].total+=Number(o.total||0); map[k].last=o.date;
+  });
+  var list=Object.keys(map).map(function(k){return map[k];});
+  var h='<h2>Clientes</h2><p class="sub">Quem já encomendou, quantas vezes e quanto gastou.</p>';
+  if(!list.length) return h+'<div class="empty">Ainda não há clientes registados.</div>';
+  h+='<div style="overflow-x:auto"><table><tr><th>Nome</th><th>Telefone</th><th>Pedidos</th><th>Total gasto</th><th>Último</th></tr>';
+  list.forEach(function(c){ h+='<tr><td><strong>'+esc(c.name)+'</strong></td><td>'+esc(c.phone)+'</td><td>'+c.n+'</td><td>'+money(c.total)+'</td><td>'+esc(c.last)+'</td></tr>'; });
+  return h+'</table></div>';
+}
+function panelChat(){
+  var chat=SITE_CHAT();
+  var h='<h2>Chat</h2><p class="sub">Mensagens dos visitantes do site. Responda aqui — a resposta aparece na conversa deles.</p><div class="chatbox" id="chatBox">';
+  if(!chat.length) h+='<div class="empty">Sem mensagens ainda.</div>';
+  chat.forEach(function(m){
+    h+='<div class="msg '+(m.from==='admin'?'admin':'visitor')+'">'+esc(m.text)+'<small>'+(m.from==='admin'?'Loja':'Visitante')+' · '+esc(m.date)+'</small></div>';
+  });
+  h+='</div><div class="chatrow"><input id="chatInput" placeholder="Escreva a resposta…"><button class="btn" id="chatSend">Responder</button></div>'+
+     '<div class="rowbtns"><button class="btn ghost small" id="chatClear">Limpar conversa</button></div>';
+  return h;
+}
+function panelDefinicoes(){
+  return '<h2>Definições</h2><p class="sub">Senha, cópia de segurança e reposição.</p>'+
+  '<div class="card"><h3>Senha do admin</h3><div class="grid two">'+
+    '<div><label>Nova senha</label><input type="password" id="newPass" placeholder="Nova senha"></div>'+
+    '<div><label>Confirmar</label><input type="password" id="newPass2" placeholder="Repita a senha"></div></div>'+
+    '<div class="rowbtns"><button class="btn small" id="changePass">Mudar senha</button></div></div>'+
+  '<div class="card"><h3>Cópia de segurança</h3><p class="hint" style="margin-bottom:12px">Exporte os dados editados para um ficheiro, ou importe uma cópia anterior.</p>'+
+    '<div class="rowbtns"><button class="btn small" id="exportBtn">Exportar dados</button>'+
+    '<label class="btn ghost small" style="margin:0">Importar dados<input type="file" accept=".json" id="importFile" style="display:none"></label></div></div>'+
+  '<div class="card"><h3>Repor de fábrica</h3><p class="hint" style="margin-bottom:12px">Apaga todas as edições e volta ao conteúdo original. Pedidos e chat mantêm-se.</p>'+
+    '<button class="btn danger small" id="resetBtn">Repor conteúdo original</button></div>';
+}
+var PANELS={marca:panelMarca,hero:panelHero,seccoes:panelSeccoes,capsulas:panelCapsulas,
+  categorias:panelCategorias,produtos:panelProdutos,galeria:panelGaleria,contactos:panelContactos,
+  pedidos:panelPedidos,clientes:panelClientes,chat:panelChat,definicoes:panelDefinicoes};
+
+function save(silent){
+  try{ SITE_SAVE(D); if(!silent) toast('Guardado. O site já mostra as alterações.'); return true; }
+  catch(e){ toast('Sem espaço no navegador — use imagens mais pequenas.'); return false; }
+}
+$('#saveBtn').onclick=function(){ save(); };
+
+function render(){
+  $('#headName').textContent=D.brand.logoText||D.brand.name;
+  $('#loginName').textContent=D.brand.logoText||D.brand.name;
+  var tabs=$('#tabs'); tabs.innerHTML='';
+  TABS.forEach(function(t){
+    var b=document.createElement('button');
+    b.textContent=t[1]; if(t[0]===currentTab) b.className='on';
+    b.onclick=function(){ currentTab=t[0]; render(); window.scrollTo({top:0,behavior:'smooth'}); };
+    tabs.appendChild(b);
+  });
+  var main=$('#panels');
+  main.innerHTML='<section class="panel on">'+PANELS[currentTab]()+'</section>';
+  bindFields(main);
+  bindActions(main);
+  var cb=$('#chatBox'); if(cb) cb.scrollTop=cb.scrollHeight;
+}
+function bindActions(root){
+  $$('[data-caps]',root).forEach(function(inp){
+    inp.addEventListener('input',function(){ D.capsulas[+inp.dataset.caps][inp.dataset.k]=inp.value; });
+  });
+  $$('[data-prod]',root).forEach(function(inp){
+    inp.addEventListener('input',function(){
+      var k=inp.dataset.k;
+      D.products[+inp.dataset.prod][k]= (k==='price'||k==='oldPrice'||k==='stock') ? Number(inp.value||0) : inp.value;
+    });
+  });
+  $$('[data-cat]',root).forEach(function(inp){
+    inp.addEventListener('input',function(){ D.categories[+inp.dataset.cat].name=inp.value; });
+  });
+  $$('[data-gal]',root).forEach(function(inp){
+    inp.addEventListener('input',function(){ D.gallery[+inp.dataset.gal].legenda=inp.value; });
+  });
+  $$('[data-del-caps]',root).forEach(function(b){ b.onclick=function(){ if(confirm('Apagar este destaque?')){ D.capsulas.splice(+b.dataset.delCaps,1); save(true); render(); toast('Apagado.'); } }; });
+  $$('[data-del-prod]',root).forEach(function(b){ b.onclick=function(){ if(confirm('Apagar este item?')){ D.products.splice(+b.dataset.delProd,1); save(true); render(); toast('Apagado.'); } }; });
+  $$('[data-del-gal]',root).forEach(function(b){ b.onclick=function(){ D.gallery.splice(+b.dataset.delGal,1); save(true); render(); toast('Foto apagada.'); }; });
+  $$('[data-del-cat]',root).forEach(function(b){ b.onclick=function(){
+    if(D.categories.length<=1){ toast('É preciso pelo menos uma categoria.'); return; }
+    var gone=D.categories[+b.dataset.delCat];
+    if(!confirm('Apagar a categoria “'+gone.name+'”? Os itens passam para a primeira categoria.')) return;
+    D.categories.splice(+b.dataset.delCat,1);
+    var first=D.categories[0].id;
+    D.products.forEach(function(p){ if(p.cat===gone.id) p.cat=first; });
+    D.capsulas.forEach(function(c){ if(c.cat===gone.id) c.cat=first; });
+    save(true); render(); toast('Categoria apagada.');
+  }; });
+  var ac=$('#addCaps'); if(ac) ac.onclick=function(){
+    D.capsulas.push({id:uid('c'),name:'Novo destaque',sub:'',cat:D.categories[0].id,img:D.products[0]?D.products[0].img:'',text:''});
+    save(true); render();
+  };
+  var ap=$('#addProd'); if(ap) ap.onclick=function(){
+    D.products.push({id:uid('p'),name:'Novo item',cat:D.categories[0].id,price:0,oldPrice:0,badge:'',stock:10,img:D.gallery[0]?D.gallery[0].img:'',desc:''});
+    save(true); render();
+  };
+  var ag=$('#addGal'); if(ag) ag.onclick=function(){
+    D.gallery.push({img:D.products[0]?D.products[0].img:'',legenda:''}); save(true); render();
+  };
+  var acat=$('#addCat'); if(acat) acat.onclick=function(){
+    var name=$('#newCat').value.trim();
+    if(!name){ toast('Escreva o nome da categoria.'); return; }
+    D.categories.push({id:uid('cat'),name:name}); save(true); render(); toast('Categoria “'+name+'” criada.');
+  };
+  $$('[data-order-status]',root).forEach(function(sel){
+    sel.addEventListener('change',function(){
+      var orders=SITE_ORDERS(); orders[+sel.dataset.orderStatus].status=sel.value;
+      SITE_ORDERS_SAVE(orders); render(); toast('Estado atualizado.');
+    });
+  });
+  var cs=$('#chatSend'); if(cs) cs.onclick=sendChat;
+  var ci=$('#chatInput'); if(ci) ci.addEventListener('keydown',function(e){ if(e.key==='Enter') sendChat(); });
+  var cc=$('#chatClear'); if(cc) cc.onclick=function(){ if(confirm('Limpar toda a conversa?')){ SITE_CHAT_SAVE([]); render(); } };
+  var cp=$('#changePass'); if(cp) cp.onclick=function(){
+    var a=$('#newPass').value, b=$('#newPass2').value;
+    if(a.length<4){ toast('A senha precisa de pelo menos 4 caracteres.'); return; }
+    if(a!==b){ toast('As senhas não coincidem.'); return; }
+    D.adminPass=a; save(true); toast('Senha mudada.');
+  };
+  var ex=$('#exportBtn'); if(ex) ex.onclick=function(){
+    var blob=new Blob([JSON.stringify(D,null,2)],{type:'application/json'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+    a.download=(D.brand.name||'site').toLowerCase()+'-dados.json'; a.click();
+  };
+  var im=$('#importFile'); if(im) im.addEventListener('change',function(){
+    var f=im.files[0]; if(!f) return;
+    var r=new FileReader();
+    r.onload=function(){ try{ D=JSON.parse(r.result); save(true); render(); toast('Dados importados.'); }catch(e){ toast('Ficheiro inválido.'); } };
+    r.readAsText(f);
+  });
+  var rs=$('#resetBtn'); if(rs) rs.onclick=function(){
+    if(!confirm('Repor o conteúdo original? Todas as edições se perdem.')) return;
+    localStorage.removeItem(SITE_KEY); D=SITE_LOAD(); render(); toast('Conteúdo reposto.');
+  };
+}
+function sendChat(){
+  var inp=$('#chatInput'), text=inp.value.trim(); if(!text) return;
+  var chat=SITE_CHAT();
+  chat.push({from:'admin',text:text,date:new Date().toLocaleString('pt-MZ')});
+  SITE_CHAT_SAVE(chat); render();
+}
+if(sessionStorage.getItem('site_admin_ok')==='1') render();
+</script>
+</body>
+</html>
